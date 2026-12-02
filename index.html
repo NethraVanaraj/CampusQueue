@@ -26,6 +26,70 @@
             </section>
 
             <section>
+                <h2>Get Your Queue Token</h2>
+
+                <form>
+
+                    <label for=""studentName">Student Name:</label>
+                    <input 
+                        type="text"
+                        id="studentName"
+                        name="StudentName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                    <br><br>
+
+                    <label for="registerNumber">Register Number:</label>
+                    <input 
+                        type="text"
+                        id="registerNumber"
+                        name="registerNumber"
+                        placeholder="Enter your register number"
+                        required
+                    >
+
+                    <br><br>
+
+                    <label for="department">Department:</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="CSE">Computer Science</option>
+                        <option value="ECE">Electronics</option>
+                        <option value="EEE">Electrical</option>
+                        <option value="MECH">Mechanical</option>
+                    </select>
+
+                    <br><br>
+
+                    <label for="service">Select Service:</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select Service</option>
+                        <option value="Office">College Office</option>
+                        <option value="Library">Library</option>
+                        <option value="Accounts">Accounts</option>
+                        <option value="Department">Department Office</option>
+                    </select>
+
+                    <br><br>
+
+                    <label for="reason">Reason for Visit:</label>
+                    <textarea 
+                        id="reason"
+                        name="reason"
+                        placeholder="Briefly describe your purpose"
+                        rows="3"
+                    ></textarea>
+
+                    <br><br>
+
+                    <button type="submit">Generate Token</button>
+                    
+                </form>
+            </section>
+
+            <section>
                 <h2>Available Services</h2>
 
                 <div>
