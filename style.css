@@ -1,0 +1,78 @@
+/* Apply consistent sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Overall webpage */
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Website heading */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Main heading */
+h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+/* All sections */
+section {
+    background-color: white;
+    margin: 20px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+/* Section headings */
+h2 {
+    color: #1e3a8a;
+}
+
+/* Smaller headings */
+h3 {
+    color: #2563eb;
+}
+
+/* Paragraphs */
+p {
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Footer */
+footer {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+footer p {
+    color: white;
+}
