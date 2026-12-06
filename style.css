@@ -105,3 +105,66 @@ footer p {
 .service-card:hover{
     background-color: #eaf1ff;
 }
+
+header p{
+    color: white;
+}
+
+/* Token form section */
+.form-section {
+    background-color: #ffffff;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+/* Form layout */
+.form-section form {
+    width: 100%;
+}
+
+/* Individual form fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Form labels */
+.form-group label {
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+/* Text inputs, dropdowns and textarea */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* Highlight the field when selected */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Reason textarea */
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Form button */
+.form-section button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}

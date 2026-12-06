@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta charset="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>CampusQueue</title>
         <link rel="stylesheet" href="style.css">
     </head>
@@ -26,64 +26,64 @@
                 <button>Get Your Token</button>
             </section>
 
-            <section>
+            <section class="form-section">
                 <h2>Get Your Queue Token</h2>
 
                 <form>
 
-                    <label for=""studentName">Student Name:</label>
-                    <input 
-                        type="text"
-                        id="studentName"
-                        name="StudentName"
-                        placeholder="Enter your name"
-                        required
-                    >
+                    <div class="form-group">
+                        <label for=""studentName">Student Name:</label>
+                        <input 
+                            type="text"
+                            id="studentName"
+                            name="StudentName"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
 
-                    <br><br>
+                    <div class="form-group">
+                        <label for="registerNumber">Register Number:</label>
+                        <input 
+                            type="text"
+                            id="registerNumber"
+                            name="registerNumber"
+                            placeholder="Enter your register number"
+                            required
+                        >
+                    </div>
 
-                    <label for="registerNumber">Register Number:</label>
-                    <input 
-                        type="text"
-                        id="registerNumber"
-                        name="registerNumber"
-                        placeholder="Enter your register number"
-                        required
-                    >
+                    <div class="form-group">
+                        <label for="department">Department:</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science</option>
+                            <option value="ECE">Electronics</option>
+                            <option value="EEE">Electrical</option>
+                            <option value="MECH">Mechanical</option>
+                        </select>
+                    </div>
 
-                    <br><br>
+                    <div class="form-group">
+                        <label for="service">Select Service:</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select Service</option>
+                            <option value="Office">College Office</option>
+                            <option value="Library">Library</option>
+                            <option value="Accounts">Accounts</option>
+                            <option value="Department">Department Office</option>
+                        </select>
+                    </div>
 
-                    <label for="department">Department:</label>
-                    <select id="department" name="department" required>
-                        <option value="">Select Department</option>
-                        <option value="CSE">Computer Science</option>
-                        <option value="ECE">Electronics</option>
-                        <option value="EEE">Electrical</option>
-                        <option value="MECH">Mechanical</option>
-                    </select>
-
-                    <br><br>
-
-                    <label for="service">Select Service:</label>
-                    <select id="service" name="service" required>
-                        <option value="">Select Service</option>
-                        <option value="Office">College Office</option>
-                        <option value="Library">Library</option>
-                        <option value="Accounts">Accounts</option>
-                        <option value="Department">Department Office</option>
-                    </select>
-
-                    <br><br>
-
-                    <label for="reason">Reason for Visit:</label>
-                    <textarea 
-                        id="reason"
-                        name="reason"
-                        placeholder="Briefly describe your purpose"
-                        rows="3"
-                    ></textarea>
-
-                    <br><br>
+                    <div class="form-group">
+                        <label for="reason">Reason for Visit:</label>
+                        <textarea 
+                            id="reason"
+                            name="reason"
+                            placeholder="Briefly describe your purpose"
+                            rows="3"
+                        ></textarea>
+                    </div>
 
                     <button type="submit">Generate Token</button>
                     
