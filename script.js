@@ -46,3 +46,75 @@ function displayMessage() {
 
 // Calling the function
 displayMessage();
+
+// JavaScript Arrays
+
+let waitingStudents = ["Arun", "Kumar", "Priya", "Rahul"];
+
+console.log("Waiting Students:");
+console.log(waitingStudents);
+
+// Display individual students
+console.log("First Student:", waitingStudents[0]);
+console.log("Second Student:", waitingStudents[1]);
+
+// Add a new student
+waitingStudents.push("Divya");
+
+console.log("Updated Waiting List:");
+console.log(waitingStudents);
+
+// Number of students
+console.log("Total Students:", waitingStudents.length);
+
+// Student Object
+
+let student = {
+    name: "Arun",
+    registerNumber: "123456",
+    department: "CSE",
+    service: "Library",
+    tokenNumber: 101
+};
+
+// Display student details
+console.log("Student Details");
+
+console.log("Name:", student.name);
+console.log("Register Number:", student.registerNumber);
+console.log("Department:", student.department);
+console.log("Service:", student.service);
+console.log("Token Number:", student.tokenNumber);
+
+
+// CampusQueue - Multiple Student Records
+
+let students = [
+    {
+        name: "Arun",
+        tokenNumber: 101,
+        service: "Library"
+    },
+
+    {
+        name: "Kumar",
+        tokenNumber: 102,
+        service: "Office"
+    },
+
+    {
+        name: "Priya",
+        tokenNumber: 103,
+        service: "Accounts"
+    }
+];
+
+// Display all student records
+console.log("CampusQueue Student Records");
+
+console.log(students);
+
+// Display individual student information
+console.log(students[0].name);
+console.log(students[1].service);
+console.log(students[2].tokenNumber);
