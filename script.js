@@ -118,3 +118,57 @@ console.log(students);
 console.log(students[0].name);
 console.log(students[1].service);
 console.log(students[2].tokenNumber);
+
+// Connecting JavaScript with HTML
+
+// Select HTML elements
+const tokenForm = document.getElementById("tokenForm");
+
+const studentNameInput = document.getElementById("studentName");
+
+const registerNumberInput = document.getElementById("registerNumber");
+
+const departmentInput = document.getElementById("department");
+
+const serviceInput = document.getElementById("service");
+
+const reasonInput = document.getElementById("reason");
+
+const tokenResult = document.getElementById("tokenResult");
+
+// Starting token number
+let nextTokenNumber = 101;
+
+// Detect form submission
+tokenForm.addEventListener("submit", function(event) {
+
+    // Prevent page from refreshing
+    event.preventDefault();
+
+    // Read student information
+    const studentName = studentNameInput.value;
+
+    const registerNumber = registerNumberInput.value;
+
+    const department = departmentInput.value;
+
+    const service = serviceInput.value;
+
+    const reason = reasonInput.value;
+
+    // Generate token number
+    const tokenNumber = nextTokenNumber;
+
+    nextTokenNumber++;
+
+    // Display token details on webpage
+    tokenResult.textContent =
+        "Token Generated Successfully!\n\n" +
+        "Token Number: CQ" + tokenNumber + "\n" +
+        "Student Name: " + studentName + "\n" +
+        "Register Number: " + registerNumber + "\n" +
+        "Department: " + department + "\n" +
+        "Service: " + service + "\n" +
+        "Reason: " + reason;
+
+});
