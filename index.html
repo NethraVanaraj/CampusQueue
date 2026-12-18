@@ -93,6 +93,32 @@
                 
             </section>
 
+            <!--CampusQueue Waiting Queue-->
+
+            <section id="queueSection">
+
+                <h2>Live Queue Dashboard</h2>
+
+                <div class="queue-status">
+                    <h3>Currently Serving</h3>
+                    <p id="currentToken">No token is being served</p>
+                </div>
+
+                <div class="queue-status">
+                    <h3>Waiting Students</h3>
+                    <p id="waitingCount">Total Waiting: 0</p>
+
+                    <ul id="queueList"></ul>
+                </div>
+
+                <button type="button" id="callNextButton">
+                    Call Next Student
+                </button>
+
+                <p id="queueMessage"></p>
+                
+            </section>
+
             <section>
                 <h2>Available Services</h2>
 
@@ -115,7 +141,7 @@
 
                     <div class="service-card">
                         <h3>Department</h3>
-                        <p>Deparment office services</p>
+                        <p>Department office services</p>
                     </div>
 
                 </div>

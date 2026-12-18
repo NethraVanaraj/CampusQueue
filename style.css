@@ -180,3 +180,41 @@ header p{
     font-weight: bold;
     white-space: pre-line;
 }
+
+/*Live Queue Dashboard*/
+
+#queueSection{
+    background-color: white;
+    margin: 20px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+#queueSection h2{
+    color: #1e3a8a;
+}
+
+.queue-status{
+    background-color: #f4f7fb;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+.queue-status h3{
+    color: #1e3a8a;
+}
+
+#queueList li{
+    padding: 10px;
+    margin: 8px 0;
+    background-color: #eaf1ff;
+    border-radius: 6px;
+}
+
+#queueMessage{
+    color: #1e3a8a;
+    font-weight: bold;
+    margin-top: 15px;
+}

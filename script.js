@@ -119,9 +119,9 @@ console.log(students[0].name);
 console.log(students[1].service);
 console.log(students[2].tokenNumber);
 
-// Connecting JavaScript with HTML
+//Token Generation and FIFO Queue Management
 
-// Select HTML elements
+//select HTML elements
 const tokenForm = document.getElementById("tokenForm");
 
 const studentNameInput = document.getElementById("studentName");
@@ -136,39 +136,119 @@ const reasonInput = document.getElementById("reason");
 
 const tokenResult = document.getElementById("tokenResult");
 
-// Starting token number
+const currentToken = document.getElementById("currentToken");
+
+const waitingCount = document.getElementById("waitingCount");
+
+const queueList = document.getElementById("queueList");
+
+const callNextButton = document.getElementById("callNextButton");
+
+const queueMessage = document.getElementById("queueMessage");
+
+
+// Queue information
 let nextTokenNumber = 101;
 
-// Detect form submission
+let waitingQueue = [];
+
+let currentlyServing = null;
+
+
+// Display the waiting queue
+function updateQueueDisplay() {
+
+    queueList.innerHTML = "";
+
+    waitingQueue.forEach(function(student, index) {
+
+        const listItem = document.createElement("li");
+
+        listItem.textContent =
+            student.token + " - " +
+            student.name +
+            " (Position: " + (index + 1) + ")";
+
+        queueList.appendChild(listItem);
+
+    });
+
+    waitingCount.textContent =
+        "Total Waiting: " + waitingQueue.length;
+
+}
+
+
+// Generate a new token
 tokenForm.addEventListener("submit", function(event) {
 
-    // Prevent page from refreshing
     event.preventDefault();
 
-    // Read student information
-    const studentName = studentNameInput.value;
+    const student = {
 
-    const registerNumber = registerNumberInput.value;
+        name: studentNameInput.value,
 
-    const department = departmentInput.value;
+        registerNumber: registerNumberInput.value,
 
-    const service = serviceInput.value;
+        department: departmentInput.value,
 
-    const reason = reasonInput.value;
+        service: serviceInput.value,
 
-    // Generate token number
-    const tokenNumber = nextTokenNumber;
+        reason: reasonInput.value,
 
+        token: "CQ" + nextTokenNumber
+
+    };
+
+    // Add student to the end of the queue
+    waitingQueue.push(student);
+
+    // Display generated token
+    tokenResult.textContent =
+        "TOKEN GENERATED SUCCESSFULLY!\n\n" +
+        "Token Number: " + student.token + "\n" +
+        "Student Name: " + student.name + "\n" +
+        "Department: " + student.department + "\n" +
+        "Service: " + student.service + "\n" +
+        "Status: Waiting";
+
+    // Increase token number
     nextTokenNumber++;
 
-    // Display token details on webpage
-    tokenResult.textContent =
-        "Token Generated Successfully!\n\n" +
-        "Token Number: CQ" + tokenNumber + "\n" +
-        "Student Name: " + studentName + "\n" +
-        "Register Number: " + registerNumber + "\n" +
-        "Department: " + department + "\n" +
-        "Service: " + service + "\n" +
-        "Reason: " + reason;
+    // Update dashboard
+    updateQueueDisplay();
+
+    // Clear the form
+    tokenForm.reset();
+
+    queueMessage.textContent = "Student added to the waiting queue.";
+
+});
+
+
+// Call the next student
+callNextButton.addEventListener("click", function() {
+
+    if (waitingQueue.length === 0) {
+
+        queueMessage.textContent = "No students are waiting.";
+
+        return;
+
+    }
+
+    // Remove the first student from the queue
+    currentlyServing = waitingQueue.shift();
+
+    // Display currently serving student
+    currentToken.textContent =
+        currentlyServing.token + " - " +
+        currentlyServing.name;
+
+    queueMessage.textContent =
+        "Now serving " + currentlyServing.token;
+
+    // Refresh waiting list
+    updateQueueDisplay();
 
 });
