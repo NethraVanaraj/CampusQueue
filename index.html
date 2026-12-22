@@ -101,14 +101,32 @@
 
                 <div class="queue-status">
                     <h3>Currently Serving</h3>
-                    <p id="currentToken">No token is being served</p>
+
+                    <p id="currentToken">
+                        No token is being served
+                    </p>
+                    
+                    <button type="button" id="completeButton">
+                        complete Current Student
+                    </button>
+
                 </div>
 
                 <div class="queue-status">
+
                     <h3>Waiting Students</h3>
+
                     <p id="waitingCount">Total Waiting: 0</p>
 
                     <ul id="queueList"></ul>
+                </div>
+
+                <div>
+
+                    <h3>All Token Status</h3>
+
+                    <ul id="allTokenList"></ul>
+                    
                 </div>
 
                 <button type="button" id="callNextButton">

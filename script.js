@@ -122,6 +122,7 @@ console.log(students[2].tokenNumber);
 //Token Generation and FIFO Queue Management
 
 //select HTML elements
+
 const tokenForm = document.getElementById("tokenForm");
 
 const studentNameInput = document.getElementById("studentName");
@@ -142,23 +143,38 @@ const waitingCount = document.getElementById("waitingCount");
 
 const queueList = document.getElementById("queueList");
 
+const allTokenList = document.getElementById("allTokenList");
+
 const callNextButton = document.getElementById("callNextButton");
+
+const completeButton = document.getElementById("completeButton");
 
 const queueMessage = document.getElementById("queueMessage");
 
 
 // Queue information
+
 let nextTokenNumber = 101;
 
 let waitingQueue = [];
 
+let allTokens = [];
+
 let currentlyServing = null;
 
 
-// Display the waiting queue
+// Update the queue dashboard
+
 function updateQueueDisplay() {
 
+    // Clear previous lists
+
     queueList.innerHTML = "";
+
+    allTokenList.innerHTML = "";
+
+
+    // Display waiting students
 
     waitingQueue.forEach(function(student, index) {
 
@@ -173,13 +189,68 @@ function updateQueueDisplay() {
 
     });
 
+
+    // Display waiting count
+
     waitingCount.textContent =
         "Total Waiting: " + waitingQueue.length;
+
+
+    // Display currently serving student
+
+    if (currentlyServing === null) {
+
+        currentToken.textContent =
+            "No token is being served";
+
+    } else {
+
+        currentToken.textContent =
+            currentlyServing.token + " - " +
+            currentlyServing.name;
+
+    }
+
+    // Token Status and Queue Tracking
+
+    // Display all token statuses
+
+    allTokens.forEach(function(student) {
+
+        const listItem = document.createElement("li");
+
+        const statusText = document.createElement("span");
+
+        statusText.textContent = student.status;
+
+        if (student.status === "Waiting") {
+
+            statusText.className = "status-waiting";
+
+        } else if (student.status === "Serving") {
+
+            statusText.className = "status-serving";
+
+        } else {
+
+            statusText.className = "status-completed";
+
+        }
+
+        listItem.textContent =
+            student.token + " - " + student.name + " | ";
+
+        listItem.appendChild(statusText);
+
+        allTokenList.appendChild(listItem);
+
+    });
 
 }
 
 
 // Generate a new token
+
 tokenForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -196,59 +267,114 @@ tokenForm.addEventListener("submit", function(event) {
 
         reason: reasonInput.value,
 
-        token: "CQ" + nextTokenNumber
+        token: "CQ" + nextTokenNumber,
+
+        status: "Waiting"
 
     };
 
-    // Add student to the end of the queue
+
+    // Add student to waiting queue
+
     waitingQueue.push(student);
 
-    // Display generated token
+    allTokens.push(student);
+
+
+    // Display token information
+
     tokenResult.textContent =
         "TOKEN GENERATED SUCCESSFULLY!\n\n" +
         "Token Number: " + student.token + "\n" +
         "Student Name: " + student.name + "\n" +
-        "Department: " + student.department + "\n" +
         "Service: " + student.service + "\n" +
         "Status: Waiting";
 
-    // Increase token number
+
     nextTokenNumber++;
 
+
     // Update dashboard
+
     updateQueueDisplay();
 
-    // Clear the form
-    tokenForm.reset();
+    queueMessage.textContent =
+        student.token + " added to the waiting queue.";
 
-    queueMessage.textContent = "Student added to the waiting queue.";
+    tokenForm.reset();
 
 });
 
 
 // Call the next student
+
 callNextButton.addEventListener("click", function() {
 
-    if (waitingQueue.length === 0) {
+    if (currentlyServing !== null) {
 
-        queueMessage.textContent = "No students are waiting.";
+        queueMessage.textContent =
+            "Please complete the current student first.";
 
         return;
 
     }
 
-    // Remove the first student from the queue
+
+    if (waitingQueue.length === 0) {
+
+        queueMessage.textContent =
+            "No students are waiting.";
+
+        return;
+
+    }
+
+
+    // Remove first student from waiting queue
+
     currentlyServing = waitingQueue.shift();
 
-    // Display currently serving student
-    currentToken.textContent =
-        currentlyServing.token + " - " +
-        currentlyServing.name;
+
+    // Update student status
+
+    currentlyServing.status = "Serving";
+
 
     queueMessage.textContent =
-        "Now serving " + currentlyServing.token;
+        currentlyServing.token + " is now being served.";
 
-    // Refresh waiting list
+
+    updateQueueDisplay();
+
+});
+
+
+// Complete the current student
+
+completeButton.addEventListener("click", function() {
+
+    if (currentlyServing === null) {
+
+        queueMessage.textContent =
+            "There is no student currently being served.";
+
+        return;
+
+    }
+
+
+    // Update status
+
+    currentlyServing.status = "Completed";
+
+
+    queueMessage.textContent =
+        currentlyServing.token + " has been completed.";
+
+
+    currentlyServing = null;
+
+
     updateQueueDisplay();
 
 });
