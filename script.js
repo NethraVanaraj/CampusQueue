@@ -296,12 +296,15 @@ tokenForm.addEventListener("submit", function(event) {
 
     // Update dashboard
 
-    updateQueueDisplay();
+updateQueueDisplay();
 
-    queueMessage.textContent =
-        student.token + " added to the waiting queue.";
+queueMessage.textContent =
+    student.token + " added to the waiting queue.";
 
-    tokenForm.reset();
+// Save queue information
+saveQueueData();
+
+tokenForm.reset();
 
 });
 
@@ -337,14 +340,25 @@ callNextButton.addEventListener("click", function() {
 
     // Update student status
 
-    currentlyServing.status = "Serving";
+currentlyServing.status = "Serving";
 
+// Update the same student's status in allTokens
+let servingStudent = allTokens.find(function(student) {
+    return student.token === currentlyServing.token;
+});
 
-    queueMessage.textContent =
-        currentlyServing.token + " is now being served.";
+if (servingStudent) {
+    servingStudent.status = "Serving";
+}
 
+queueMessage.textContent =
+    currentlyServing.token + " is now being served.";
 
-    updateQueueDisplay();
+// Update dashboard
+updateQueueDisplay();
+
+// Save queue information
+saveQueueData();
 
 });
 
@@ -362,19 +376,50 @@ completeButton.addEventListener("click", function() {
 
     }
 
-
     // Update status
 
-    currentlyServing.status = "Completed";
+currentlyServing.status = "Completed";
 
+// Update the same student's status in allTokens
+let completedStudent = allTokens.find(function(student) {
+    return student.token === currentlyServing.token;
+});
 
-    queueMessage.textContent =
-        currentlyServing.token + " has been completed.";
+if (completedStudent) {
+    completedStudent.status = "Completed";
+}
 
+queueMessage.textContent =
+    currentlyServing.token + " has been completed.";
 
-    currentlyServing = null;
+currentlyServing = null;
 
+// Update dashboard
+updateQueueDisplay();
 
-    updateQueueDisplay();
+// Save queue information
+saveQueueData();
 
 });
+
+// Save queue information
+function saveQueueData() {
+    localStorage.setItem("waitingQueue", JSON.stringify(waitingQueue));
+    localStorage.setItem("allTokens", JSON.stringify(allTokens));
+    localStorage.setItem("currentlyServing", JSON.stringify(currentlyServing));
+    localStorage.setItem("nextTokenNumber", nextTokenNumber);
+}
+
+// Load saved queue information
+function loadQueueData() {
+    waitingQueue = JSON.parse(localStorage.getItem("waitingQueue")) || [];
+    allTokens = JSON.parse(localStorage.getItem("allTokens")) || [];
+    currentlyServing = JSON.parse(localStorage.getItem("currentlyServing")) || null;
+
+    nextTokenNumber = Number(localStorage.getItem("nextTokenNumber")) || 101;
+
+    updateQueueDisplay();
+}
+
+// Load saved data when the page opens
+loadQueueData();
